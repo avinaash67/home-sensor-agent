@@ -12,41 +12,32 @@ The agent loop is written by hand, without an agent framework, to show how tool 
 
 ## How it works
 
-```
-sensors.py     simulated sensors produce readings
-     |
-     v
-collector.py   reads all sensors every 5 s (fixed-rate loop)
-     |
-     v
-storage.py     saves readings to SQLite (UTC timestamps)
-     |
-     v
-queries.py     read-only queries: latest value, stats, motion events
-     |
-     v
-agent.py       Gemini calls the queries as tools and answers in plain language
-```
+![How a sensor reading travels through the project](docs/how-it-works.gif)
 
 The collector and the agent are **separate processes**. They share only the database file,
 so either one can be changed or restarted without touching the other.
 
 ### The agent loop
 
-```
-question
-   |
-   v
-Gemini decides: answer directly, or request a tool
-   |
-   v
-our code runs the requested tool (the LLM never runs code itself)
-   |
-   v
-the result is sent back to Gemini with the whole conversation
-   |
-   v
-Gemini writes the final answer
+Gemini never runs code itself. It only *requests* a tool, and the Python code runs it
+and sends the result back.
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#154C8C', 'actorBorder': '#0C3260', 'actorTextColor': '#FFFFFF', 'actorLineColor': '#8A94A3', 'sequenceNumberColor': '#FFFFFF'}}}%%
+sequenceDiagram
+  autonumber
+  participant U as You
+  participant P as Python code
+  participant G as Gemini (LLM)
+  participant D as Database
+  U->>P: "What's the temperature?"
+  P->>G: question + list of tools
+  G-->>P: "please run get_current_value"
+  P->>D: run the query
+  D-->>P: 22.46 °C
+  P->>G: conversation + result
+  G-->>P: "It is 22.46 °C"
+  P-->>U: answer
 ```
 
 ## Project structure
