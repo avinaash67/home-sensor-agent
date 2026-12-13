@@ -105,27 +105,6 @@ tool: [result of get_current_value: {'value': 22.46, 'unit': '°C', ...}]
 The current temperature in the living room is 22.46°C.
 ```
 
-## Design decisions
-
-- **Hardware abstraction:** every sensor implements the same `read()` interface, so a real
-  sensor (e.g. BME280 or a PIR sensor on a Raspberry Pi) can replace a simulated one without changing other code.
-- **UTC timestamps:** readings are stored as ISO 8601 text in UTC, which avoids daylight-saving
-  ambiguity and keeps text sorting equal to time order.
-- **Fixed-rate sampling:** the collector schedules each read from the planned time
-  (`next_time += interval`), so sleep jitter does not accumulate.
-- **Fallback on server errors:** if a Gemini model is overloaded (HTTP 503), the next model is tried.
-  Client errors (4xx) are not retried, because they need a code fix.
-
-## Security
-
-The project applies a few principles from IEC 62443 (security for industrial automation systems):
-
-- **Least privilege:** the agent can only read data. It cannot write to the database or control any device.
-- **Allow-listed tools:** the LLM can only request functions listed in the `TOOLS` dict.
-- **Untrusted input:** tool arguments from the LLM are treated as untrusted. Unknown sensors or tools
-  return a clear error instead of crashing, and all SQL uses parameterized queries to prevent injection.
-- **Secrets:** the API key lives only in `.env`, which is excluded from Git.
-
 ## Roadmap
 
 - [x] Simulated sensors, SQLite storage, collector

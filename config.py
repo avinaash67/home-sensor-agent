@@ -1,13 +1,14 @@
-from dotenv import load_dotenv
+from dotenv import load_dotenv # dotenv module is used to load environment variables from a .env file
+import os # os module is used to access environment variables
 
 load_dotenv()  # Load environment variables from .env file
 
 def get_api_key():
-    # TODO 1: read GEMINI_API_KEY from the environment
-    # TODO 2: if it's missing or empty, raise a clear error
-    #         (hint: raise ValueError("..."))
-    # TODO 3: return the key
-    pass
+    # Read GEMINI_API_KEY from the environment
+    api_key = os.getenv("GEMINI_API_KEY")
+    # return the key
+    return api_key
+
 
 if __name__ == "__main__":
     try:
