@@ -3,6 +3,8 @@ from datetime import datetime, timezone # datetime module imports the datetime c
 from dataclasses import dataclass # dataclasses module is used to create data classes for structured data
 from abc import ABC, abstractmethod # abc module is used to create abstract base classes for sensors
 
+from datetime import datetime, timezone
+
 # Dataclasses
 @dataclass
 class Reading: 
@@ -82,6 +84,10 @@ class MotionSensor(Sensor):
             unit="motion",
             timestamp=datetime.now(timezone.utc)
         )
+
+def utc_now() -> datetime:
+    """Current time in UTC. The single source of truth for timestamps."""
+    return datetime.now(timezone.utc)
 
 
 if __name__ == "__main__":

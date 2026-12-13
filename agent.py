@@ -56,30 +56,6 @@ def get_sensor_stats(sensor: str, hours: float =1.0) -> dict:
 
     return reading
 
-def get_sensor_stats(sensor: str, hours: float =1.0) -> dict:
-    """
-    Get the stats of sensor min, max, avg and count for one sensor over the last N hours.
-
-    Args:
-        Sensor: one of the sensors "living_room_temp", "living_room_humidity", "living_room_motion"
-        hours: type float, default 1.0, the number of hours to look back for stats
-
-    Returns:
-        A dict containing the following. This dict is the exact return type of the function that is being called:
-            {"sensor": sensor,
-            "hours": hours,
-            "min": minimum,
-            "max": maximum,
-            "avg": round(average, 2),
-            "count": count,
-            }
-    """
-    print(f"[tool called] get_sensor_stats({sensor})")
-    reading = get_stats(sensor = sensor, hours = hours)
-
-    return reading
-
-
 def get_motion_history(hours: float = 1.0) -> list[str]:
     """ Return ISO timestamps of all motion detections in the last N hours. """
     print(f"[tool called] get_motion_events({hours})")
@@ -118,10 +94,10 @@ def ask(question:str) -> str:
 
 if __name__ == "__main__": 
     # Ask a question to the Google GenAI API and print the response
-    # print(ask(f"What is the current temperature in the living room?"))
+    print(ask(f"What is the current temperature in the living room?"))
     # print(ask(f"What is the current humidity in the living room?"))
     # print(ask(f"What is the humidity the last 3 hours"))
     # print(ask(f"What is the humidity the last 2 hours and whats the current temperature in the living room?"))
 
     # print(ask(f"What is the current motion status in the living room?"))
-    print(ask(f"What are the motion events in the last 1 hour?"))
+    # print(ask(f"What are the motion events in the last 1 hour?"))
