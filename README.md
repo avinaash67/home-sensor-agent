@@ -7,8 +7,8 @@ It reads simulated temperature, humidity and motion sensors, stores the readings
 and lets an LLM (Google Gemini) answer questions by calling Python functions as **tools**.
 The agent loop is written by hand, without an agent framework, to show how tool calling works under the hood.
 
-> Status: work in progress. Sensors, storage, collector and the agent loop work.
-> Next: multi-round loop, chat memory, terminal dashboard.
+> Status: work in progress. Sensors, storage, collector and the agent work.
+> Next: chat with memory, cleanup, tests.
 
 ## How it works
 
@@ -49,8 +49,8 @@ sequenceDiagram
 | `storage.py` | Creates the SQLite table and saves readings |
 | `collector.py` | Main loop: reads every sensor every 5 seconds |
 | `queries.py` | Read-only query functions used by the agent |
-| `agent.py` | Agent using the library's automatic tool calling |
-| `agent_manual.py` | Agent with the tool-calling loop written by hand |
+| `agent.py` | Agent using the SDK's automatic tool calling (handles multiple rounds of tools) |
+| `agent_manual.py` | Learning version: one round of tool calling written by hand |
 
 ## Setup
 
@@ -99,10 +99,9 @@ The current temperature in the living room is 22.46°C.
 ## Roadmap
 
 - [x] Simulated sensors, SQLite storage, collector
-- [x] Agent with tools (automatic and hand-written loop)
-- [ ] Multi-round agent loop with a step limit
+- [x] Agent with tools (automatic, plus one round written by hand)
+- [x] Multi-round tool calling (handled by the SDK in `agent.py`)
 - [ ] Terminal chat with conversation memory
-- [ ] Terminal dashboard with [Textual](https://textual.textualize.io)
-- [ ] Tests (pytest) and logging
-- [ ] Optional local LLM via LM Studio
-- [ ] Deployment on a Raspberry Pi with real sensors
+- [ ] Cleanup: one clean `agent.py`
+- [ ] Tests with pytest, including a mocked LLM
+- [ ] Optional: terminal dashboard with [Textual](https://textual.textualize.io)
